@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamForge AI | Smart Team Builder</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-icon">⚡</span>
+        <span>TeamForge <strong>AI</strong></span>
+    </div>
+    <div class="status">
+        <span class="status-dot"></span>
+        <span id="backendStatus">Checking backend...</span>
+    </div>
+</header>
+
+<main class="dashboard">
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">AI-POWERED HACKATHON PLATFORM</span>
+            <h1>Build Better Teams.<br><span>Build Better Ideas.</span></h1>
+            <p>
+                Create balanced hackathon teams using intelligent skill
+                matching and AI-powered recommendations.
+            </p>
+        </div>
+        <div class="hero-symbol">🚀</div>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span>Participants</span>
+            <strong id="participantCount">0</strong>
+        </div>
+        <div class="stat-card">
+            <span>Teams Generated</span>
+            <strong id="teamCount">0</strong>
+        </div>
+        <div class="stat-card">
+            <span>Required Skills</span>
+            <strong id="skillCount">0</strong>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">STEP 01</span>
+                <h2>Configure Your Teams</h2>
+                <p>Set your team size and required skills.</p>
+            </div>
+        </div>
+
+        <form id="teamForm">
+
+            <div class="settings-grid">
+                <div class="form-group">
+                    <label for="teamSize">Team Size</label>
+                    <input
+                        type="number"
+                        id="teamSize"
+                        min="1"
+                        value="3"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="requiredSkills">Required Skills</label>
+                    <input
+                        type="text"
+                        id="requiredSkills"
+                        placeholder="Python, Java, ML, AI"
+                    >
+                    <small>Separate skills using commas.</small>
+                </div>
+            </div>
+
+            <div class="participant-heading">
+                <div>
+                    <h3>Participants</h3>
+                    <p>Add participant details, skills and interests.</p>
+                </div>
+                <button type="button" id="addParticipant" class="secondary-btn">
+                    + Add Participant
+                </button>
+            </div>
+
+            <div id="participantList"></div>
+
+            <button type="submit" id="generateBtn" class="primary-btn">
+                Generate Balanced Teams →
+            </button>
+
+        </form>
+    </section>
+
+    <section class="panel" id="resultsSection">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">STEP 02</span>
+                <h2>Generated Teams</h2>
+                <p>Your optimized team composition will appear here.</p>
+            </div>
+        </div>
+
+        <div id="teamResults" class="empty-state">
+            <div class="empty-icon">👥</div>
+            <h3>No teams generated yet</h3>
+            <p>Add participants and generate your first teams.</p>
+        </div>
+    </section>
+
+    <section class="panel copilot-panel">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">STEP 03</span>
+                <h2>🤖 TeamForge AI Copilot</h2>
+                <p>Your intelligent hackathon organizing assistant.</p>
+            </div>
+            <span class="ai-badge">AI ASSISTANT</span>
+        </div>
+
+        <form id="copilotForm">
+            <div class="form-group">
+                <label for="copilotQuestion">Ask your question</label>
+                <textarea
+                    id="copilotQuestion"
+                    rows="3"
+                    placeholder="Example: Analyze the teams and suggest improvements..."
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit" id="copilotBtn" class="primary-btn">
+                Analyze with AI →
+            </button>
+        </form>
+
+        <div id="copilotResults" class="copilot-results empty-state">
+            <p>AI analysis and recommendations will appear here.</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>TeamForge AI · Intelligent Hackathon Team Formation</p>
+</footer>
+
+</body>
+</html>
